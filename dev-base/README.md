@@ -250,7 +250,11 @@ Then set a password for the `work` user.
 The Ubuntu 24.04 base image, APT packages, Node.js, `cloudflared`, pnpm, Codex,
 OpenCode, Pi, and the Paseo packages are intentionally installed without fixed
 version numbers. Every CI image build uses `--pull --no-cache`, so it picks up
-the latest available releases. The Node.js archive is verified against the latest upstream
+the latest available releases. `pnpm` is installed as `pnpm@>=12.27.0` rather
+than unversioned: 12.27.0 is the first release that bundles a patched `node-tar`
+(8.x), and the lower bound keeps the build from resolving to a release that
+still carries the vulnerable 7.x line. Above that floor it follows the newest
+published release. The Node.js archive is verified against the latest upstream
 `SHASUMS256.txt.asc` manifest after that manifest is authenticated with the
 tracked Node.js release keys. Using the unversioned `latest` endpoint is
 intentional here to preserve the main branch's rolling-toolchain behavior; use

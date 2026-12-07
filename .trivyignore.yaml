@@ -81,3 +81,218 @@ vulnerabilities:
     statement: >-
       npm 12.2.1 (latest) vendors undici 6.29.0; no released npm bundle ships
       undici 6.29.1 yet. Revisit for the next npm release.
+  # npm vendors node-tar inside its published tarball, so the copy in
+  # /usr/local/lib/node_modules/npm cannot be upgraded independently of npm
+  # itself. npm 12.2.3 (latest) bundles node-tar 7.5.22 and npm/cli still
+  # declares `tar: ^7.5.22`, so no npm release can pick up the 8.x fixes.
+  # These are real extraction and parsing weaknesses that matter whenever npm
+  # unpacks an untrusted package; the entries below are time-boxed risk
+  # acceptance, not a false-positive claim. The pnpm copy is fixed by
+  # requiring pnpm >= 12.27.0 in dev-base/Dockerfile. Remove these entries as
+  # soon as an npm release bundles node-tar >= 8.0.2.
+  - id: CVE-2026-140229
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Denial of service through unbounded memory allocation
+      bypassing maxDecompressionRatio.
+  - id: CVE-2026-140230
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Quadratic memory amplification in
+      PathReservations.getDirs() via unbounded symlink linkpath depth,
+      ending in an uncatchable OOM kill.
+  - id: CVE-2026-140231
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Decompression within the ratio limit is buffered in memory
+      without backpressure, and zero-size entries queue without bound.
+  - id: CVE-2026-140234
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Incomplete NUL-byte truncation in ustar, GNU, and PAX names
+      causes name differentials and async crashes.
+  - id: CVE-2026-140235
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. PAX extended headers are parsed by newline-splitting
+      instead of length-delimiting, dropping records and allowing forged
+      fields.
+  - id: CVE-2026-140236
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Archive framing differential from PAX size still being
+      applied to GNU/PAX meta entries via ReadEntry.
+  - id: CVE-2026-140238
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Newline injection in PAX extended-header records enables
+      entry-attribute forgery such as a path overwrite.
+  - id: CVE-2026-140239
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. A global PAX extended header injects an attacker-controlled
+      linkpath into tar.Parser entries, bypassing strict-mode
+      validation.
+  - id: CVE-2026-140240
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.2. A small archive exhausts memory or CPU through
+      path-reservation bookkeeping.
+  - id: CVE-2026-140241
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Uncaught exception on a 4-byte zstd magic header when the
+      Node runtime lacks native zstd.
+  - id: CVE-2026-140242
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      7.5.24. A non-finite PAX size (Infinity) bypasses validation,
+      causing extraction entry loss and an uncaught exception when
+      re-packing.
+  - id: CVE-2026-140244
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Symlink containment bypass via nested symlink + '..'
+      (lexical linkpath check).
+  - id: CVE-2026-140245
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Symlink linkpath containment bypass via entry paths ending
+      in '/.'.
+  - id: CVE-2026-140246
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. SymbolicLink extraction escapes the extraction directory on
+      non-Windows hosts via a backslash separator differential.
+  - id: CVE-2026-140247
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. The symlink linkpath escape check is lexical: '..' after an
+      in-archive symlink creates symlinks outside the extraction
+      directory.
+  - id: CVE-2026-140248
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. A nested symlink target can escape the node-tar extraction
+      root.
+  - id: CVE-2026-140249
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. A symlink target escapes the extraction directory through
+      an in-archive symlink chain.
+  - id: CVE-2026-140250
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Symlink containment bypass via chained symlinks lets
+      tar.x() create links that resolve outside the extraction
+      directory.
+  - id: CVE-2026-140251
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. Async extraction deadlocks permanently when an entry's
+      linkpath is a hierarchical relative of its own path.
+  - id: CVE-2026-140252
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. UnpackSync never completes sync-stream extraction after any
+      failing entry (PEND/UNPEND imbalance).

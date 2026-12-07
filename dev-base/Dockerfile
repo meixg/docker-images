@@ -100,7 +100,9 @@ RUN set -eu; \
     npm -v
 
 # 7. 安装 Codex、OpenCode 和 Pi
-RUN npm install -g npm@latest pnpm @openai/codex opencode-ai && \
+#    pnpm 下限为 12.27.0：首个捆绑 node-tar 8.x 的版本，修复 Trivy 门禁报出的 node-tar
+#    高危漏洞；`latest`（12.26.0）仍捆绑有漏洞的 7.5.24。下限之上仍跟随最新发布版本。
+RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai && \
     npm install -g --ignore-scripts @earendil-works/pi-coding-agent && \
     npm --version && \
     pnpm --version && \
