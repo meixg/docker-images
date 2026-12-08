@@ -37,6 +37,7 @@
 - Codex CLI
 - OpenCode CLI
 - Pi CLI
+- Wrangler CLI（Cloudflare Workers / Pages）
 
 **快速开始**：
 ```bash
@@ -62,7 +63,7 @@ ssh -p 2222 work@<desktop-magicdns-hostname>
 基于 `dev-base` 的 Paseo 守护进程镜像，提供开箱即用的 Paseo 服务器。
 
 **主要特性**：
-- 继承 dev-base 的所有开发工具（git, vim, tmux, Node.js, pnpm, Codex, OpenCode, Pi）
+- 继承 dev-base 的所有开发工具（git, vim, tmux, Node.js, pnpm, Codex, OpenCode, Pi, Wrangler）
 - 预装 DeepSeek Harness CLI（`dsh`），并自动注册为 Paseo ACP provider
 - 预装 Paseo CLI 和 Server（从 npm 安装）
 - Paseo Web UI（默认端口 6767）

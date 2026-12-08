@@ -68,7 +68,8 @@ docker exec "${container_name}" su - work -c '
     cloudflared --version >/dev/null &&
     codex --version >/dev/null &&
     pi --version >/dev/null &&
-    opencode --version >/dev/null
+    opencode --version >/dev/null &&
+    wrangler --version >/dev/null
   "
 '
 
