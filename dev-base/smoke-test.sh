@@ -69,7 +69,7 @@ docker exec "${container_name}" su - work -c '
     codex --version >/dev/null &&
     pi --version >/dev/null &&
     opencode --version >/dev/null &&
-    wrangler --version >/dev/null
+    cf --version >/dev/null
   "
 '
 

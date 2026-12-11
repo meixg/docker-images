@@ -14,17 +14,17 @@ Ubuntu 24.04 LTS-based development environment container with SSH access.
 - **Codex**: Pre-installed CLI
 - **OpenCode**: Pre-installed CLI
 - **Pi**: Pre-installed CLI
-- **Wrangler**: Pre-installed CLI (Cloudflare Workers / Pages)
+- **Cloudflare CLI** (`cf`): Pre-installed CLI for the Cloudflare API and Workers projects. The npm package installs two equivalent commands: `cf` and `cloudflare`. It requires Node.js 22.18+, which the image's latest-Node install satisfies.
 
-Node.js, `pnpm`, GitHub CLI (`gh`), `cloudflared`, Codex, OpenCode, Pi, and
-Wrangler are preinstalled during the image build so they are immediately
+Node.js, `pnpm`, GitHub CLI (`gh`), `cloudflared`, Codex, OpenCode, Pi, and the
+Cloudflare CLI (`cf`) are preinstalled during the image build so they are immediately
 available in SSH sessions.
 `cloudflared` is installed from Cloudflare's official APT repository without a
 version pin, so each image build uses the repository's latest release. CI uses
 `--pull --no-cache` to ensure all installation layers are refreshed on every
 workflow run. The Dockerfile
 authenticates the latest Node.js release manifest with tracked release keys
-before verifying the downloaded archive checksum. `pnpm`, Codex, OpenCode, Pi, and Wrangler are installed from npm over HTTPS and
+before verifying the downloaded archive checksum. `pnpm`, Codex, OpenCode, Pi, and the Cloudflare CLI (`cf`) are installed from npm over HTTPS and
 follow npm's standard registry trust model rather than the extra signed-manifest
 flow used for Node.js. GitHub CLI is
 installed from GitHub's official Debian repository; its archive keyring is
@@ -250,7 +250,7 @@ Then set a password for the `work` user.
 ## Dependency Update Policy
 
 The Ubuntu 24.04 base image, APT packages, Node.js, `cloudflared`, pnpm, Codex,
-OpenCode, Pi, Wrangler, and the Paseo packages are intentionally installed
+OpenCode, Pi, the Cloudflare CLI (`cf`), and the Paseo packages are intentionally installed
 without fixed version numbers. Every CI image build uses `--pull --no-cache`, so it picks up
 the latest available releases. `pnpm` is installed as `pnpm@>=12.27.0` rather
 than unversioned: 12.27.0 is the first release that bundles a patched `node-tar`
@@ -305,7 +305,7 @@ ssh -p 2222 work@<desktop-magicdns-hostname>
 
 - CI builds a local `dev-base` smoke-test image before publishing and runs `sshd -t`.
 - The smoke test starts the container, verifies the hardened SSH configuration, checks that `sshd` stays alive, and confirms public-key login works while root and password logins fail.
-- CI also verifies the preinstalled `node`, `pnpm`, `zsh`, `tmux`, `gh`, `cloudflared`, `codex`, `pi`, `opencode`, and `wrangler` commands.
+- CI also verifies the preinstalled `node`, `pnpm`, `zsh`, `tmux`, `gh`, `cloudflared`, `codex`, `pi`, `opencode`, and `cf` commands.
 - Trivy scans the image for `HIGH` and `CRITICAL` OS and application vulnerabilities before publish; any non-waived finding fails the workflow.
 - Temporary Trivy waivers must be recorded in `.trivyignore.yaml` with the vulnerability ID and a justification.
 - Published images include an SBOM attestation and GitHub build provenance attestation in GHCR.
