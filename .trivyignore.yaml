@@ -14,6 +14,29 @@ vulnerabilities:
   # acceptance, not a false-positive claim. The pnpm copy is fixed by
   # requiring pnpm >= 12.27.0 in dev-base/Dockerfile. Remove these entries as
   # soon as an npm release bundles node-tar >= 8.0.2.
+  - id: CVE-2026-140118
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. An uncapped linkpath drives quadratic
+      PathReservations.getDirs() during async extraction, materializing
+      every ancestor prefix until the heap dies in an uncatchable OOM
+      abort.
+  - id: CVE-2026-140119
+    purls:
+      - pkg:npm/tar
+    paths:
+      - "usr/local/lib/node_modules/npm/node_modules/tar/package.json"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
+      8.0.0. A deeply nested symlink or hardlink linkpath reaches the
+      same quadratic getDirs() sink in async Unpack, ending in an
+      uncatchable heap-exhaustion abort.
   - id: CVE-2026-140229
     purls:
       - pkg:npm/tar
