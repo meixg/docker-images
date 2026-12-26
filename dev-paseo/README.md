@@ -16,6 +16,7 @@ All features from [dev-base](../dev-base/) are inherited:
 - **Codex**: Pre-installed CLI
 - **OpenCode**: Pre-installed CLI
 - **Pi**: Pre-installed CLI
+- **Nexus CLI**: Pre-installed Fireworks AI CLI (`nexus`)
 - **DeepSeek Harness**: Pre-installed `dsh` CLI (`@deepseek-ai/dsh`)
 
 Additional features in this image:

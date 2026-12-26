@@ -112,14 +112,37 @@ RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai cf && \
     cf --version && \
     npm cache clean --force
 
-# 7. 配置 SSH 安全加固
+# 8. 安装 Nexus CLI（Fireworks AI，https://nexus.fireworks.ai）
+#    官方安装器把 CLI 放到 $HOME/.nexus/cli、launcher 放到 $HOME/.local/bin，
+#    并在 shell 配置里追加 PATH。本镜像部署时 /home/work 常被 bind mount 覆盖，
+#    所以改用 staging HOME 安装后把 CLI 移到系统目录 /opt/nexus/cli，并在
+#    /usr/local/bin 放置 launcher（与其它全局 CLI 一致）。用户级配置与密钥
+#    仍写入运行时的 $HOME/.nexus，随 bind mount 持久化。
+#    安装器通过 HTTPS 拉取 install.sh，并从 GitHub 下载按 commit SHA 固定
+#    的最新 release tarball；没有独立校验和，遵循与 npm 全局包相同的
+#    HTTPS 信任模型。CI 使用 --pull --no-cache，每次构建重新获取最新版本。
+RUN set -eux; \
+    staging="$(mktemp -d)"; \
+    export HOME="${staging}"; \
+    export SHELL=/bin/zsh; \
+    curl -fsSL https://nexus.fireworks.ai/install.sh -o "${staging}/install.sh"; \
+    bash "${staging}/install.sh"; \
+    install -d -m 0755 /opt/nexus; \
+    mv "${staging}/.nexus/cli" /opt/nexus/cli; \
+    sed "s#${staging}/.nexus/cli#/opt/nexus/cli#g" \
+        "${staging}/.local/bin/nexus" > /usr/local/bin/nexus; \
+    chmod 0755 /usr/local/bin/nexus; \
+    rm -rf "${staging}"; \
+    HOME=/root nexus --version
+
+# 9. 配置 SSH 安全加固
 COPY sshd_config.d/10-hardening.conf /etc/ssh/sshd_config.d/
 RUN mkdir -p /home/work/.ssh && \
     chown -R work:work /home/work/.ssh && \
     chmod 700 /home/work/.ssh && \
     chmod 644 /etc/ssh/sshd_config.d/10-hardening.conf
 
-# 8. 复制启动脚本
+# 10. 复制启动脚本
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
