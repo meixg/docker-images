@@ -7,7 +7,7 @@ Ubuntu 24.04 LTS-based development environment container with SSH access.
 - **Base OS**: Ubuntu 24.04 LTS
 - **SSH Server**: OpenSSH with key-based authentication only
 - **Development Tools**: git, vim, tmux, curl, wget, build-essential, Python 3, Go, GitHub CLI (`gh`), Cloudflare Tunnel daemon (`cloudflared`)
-- **Node.js**: Latest official binary with signed manifest verification (amd64/arm64)
+- **Node.js**: Latest official binary with signed manifest verification (amd64)
 - **Package Manager**: pnpm (installed globally)
 - **Shell**: Zsh with Oh My Zsh framework
 - **User**: `work` user (UID/GID 1001) with `/home/work` as its home and sudo privileges
@@ -281,8 +281,7 @@ Use an image SHA tag when a reproducible toolchain is required.
 
 The Node.js release-key revision, APT repository key checksums, and GitHub
 Actions commit SHAs remain fixed as supply-chain trust anchors rather than
-software-version pins. The package is available for both `linux/amd64` and
-`linux/arm64`.
+software-version pins. The images are built for `linux/amd64` only.
 
 ## Local Development
 

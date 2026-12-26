@@ -163,7 +163,7 @@ docker build -t dev-paseo .
 - `main` - main 分支的最新构建
 - `<sha>` - 特定 commit 的构建
 
-所有镜像支持 **AMD64** 和 **ARM64** 架构（多架构构建）。
+所有镜像仅构建 **AMD64**（`linux/amd64`）架构。
 
 ## 许可证
 

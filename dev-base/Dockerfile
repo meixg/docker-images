@@ -59,12 +59,11 @@ RUN git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git /opt/oh-my-zsh &&
 COPY .zshrc /etc/skel/.zshrc
 RUN install -o work -g work -m 0644 /etc/skel/.zshrc /home/work/.zshrc
 
-# 6. 安装最新版 Node.js 和 pnpm（官方二进制 + SHA256 校验）
+# 6. 安装最新版 Node.js 和 pnpm（官方二进制 + SHA256 校验；仅支持 amd64）
 RUN set -eu; \
     ARCH="$(dpkg --print-architecture)"; \
     case "${ARCH}" in \
         amd64) NODE_ARCH="x64" ;; \
-        arm64) NODE_ARCH="arm64" ;; \
         *) echo "Unsupported architecture: ${ARCH}" >&2; exit 1 ;; \
     esac; \
     TMP_DIR="$(mktemp -d)"; \

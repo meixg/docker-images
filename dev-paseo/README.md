@@ -10,7 +10,7 @@ All features from [dev-base](../dev-base/) are inherited:
 
 - **Base OS**: Ubuntu 24.04 LTS
 - **Development Tools**: git, vim, tmux, curl, wget, build-essential
-- **Node.js**: Latest official binary with signed manifest verification (amd64/arm64)
+- **Node.js**: Latest official binary with signed manifest verification (amd64)
 - **Package Manager**: pnpm (installed globally)
 - **Shell**: Zsh with Oh My Zsh framework
 - **Codex**: Pre-installed CLI
