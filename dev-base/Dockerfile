@@ -2,8 +2,12 @@
 FROM ubuntu:24.04
 
 # 1. 安装基础开发工具、Python、Go 和 GitHub CLI
+#    先升级 Ubuntu 基础镜像自带的 login/passwd（shadow-utils）：基础镜像仍停留在
+#    1:4.13+dfsg1-4ubuntu3.2，noble-updates/security 已发布修复 CVE-2026-150246
+#    的 1:4.13+dfsg1-4ubuntu3.4，Trivy 门禁会因此失败。基础镜像更新后可移除该行。
 RUN set -eux; \
     apt-get update; \
+    apt-get install -y --no-install-recommends --only-upgrade login passwd; \
     apt-get install -y --no-install-recommends \
     ca-certificates gnupg openssh-server sudo curl git vim wget build-essential python3 golang-go zsh tmux xz-utils jq; \
     install -d -m 0755 /etc/apt/keyrings /etc/apt/sources.list.d; \

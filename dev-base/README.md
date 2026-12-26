@@ -261,7 +261,10 @@ Then set a password for the `work` user.
 The Ubuntu 24.04 base image, APT packages, Node.js, `cloudflared`, pnpm, Codex,
 OpenCode, Pi, the Cloudflare CLI (`cf`), the Nexus CLI (`nexus`), and the Paseo packages are intentionally installed
 without fixed version numbers. Every CI image build uses `--pull --no-cache`, so it picks up
-the latest available releases. `pnpm` is installed as `pnpm@>=12.27.0` rather
+the latest available releases. The build also upgrades the base image's
+`login`/`passwd` (shadow-utils) packages to the latest noble-updates/security
+release, because the base image lagged behind the fix for CVE-2026-150246 and
+the Trivy gate scans OS packages too. `pnpm` is installed as `pnpm@>=12.27.0` rather
 than unversioned: 12.27.0 is the first release that bundles a patched `node-tar`
 (8.x), and the lower bound keeps the build from resolving to a release that
 still carries the vulnerable 7.x line. Above that floor it follows the newest
