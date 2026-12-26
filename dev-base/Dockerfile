@@ -121,12 +121,30 @@ RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai cf && \
 #    安装器通过 HTTPS 拉取 install.sh，并从 GitHub 下载按 commit SHA 固定
 #    的最新 release tarball；没有独立校验和，遵循与 npm 全局包相同的
 #    HTTPS 信任模型。CI 使用 --pull --no-cache，每次构建重新获取最新版本。
+#    安装器默认用 api.github.com 查 tag 的 commit SHA 和下载 tarball，但未认证
+#    的 API 请求按 IP 限流，GitHub Actions runner 共享 IP 会收到 HTTP 422 导致
+#    构建失败。这里改为从 releases/latest 的跳转解析最新 tag、用 git ls-remote
+#    解析 commit SHA，并通过 codeload.github.com 下载该 SHA 的 tarball
+#    （NEXUS_TARBALL_URL），保持同样的 SHA 固定语义，不依赖 API 配额。
 RUN set -eux; \
     staging="$(mktemp -d)"; \
     export HOME="${staging}"; \
     export SHELL=/bin/zsh; \
-    curl -fsSL https://nexus.fireworks.ai/install.sh -o "${staging}/install.sh"; \
-    bash "${staging}/install.sh"; \
+    curl -fsSL --retry 3 --retry-delay 5 https://nexus.fireworks.ai/install.sh -o "${staging}/install.sh"; \
+    tag="$(curl -fsS -I -o /dev/null --retry 3 --retry-delay 5 --connect-timeout 15 --max-time 60 \
+        -w '%{redirect_url}' https://github.com/fw-ai-external/nexus-cli/releases/latest \
+        | sed -n 's#.*/releases/tag/##p')"; \
+    test -n "${tag}"; \
+    sha="$(git ls-remote https://github.com/fw-ai-external/nexus-cli.git "refs/tags/${tag}^{}" | cut -f1)"; \
+    test -n "${sha}" || sha="$(git ls-remote https://github.com/fw-ai-external/nexus-cli.git "refs/tags/${tag}" | cut -f1)"; \
+    test -n "${sha}"; \
+    installed=0; \
+    for attempt in 1 2 3; do \
+        if NEXUS_TARBALL_URL="https://codeload.github.com/fw-ai-external/nexus-cli/tar.gz/${sha}" \
+            bash "${staging}/install.sh"; then installed=1; break; fi; \
+        sleep 10; \
+    done; \
+    test "${installed}" = 1; \
     install -d -m 0755 /opt/nexus; \
     mv "${staging}/.nexus/cli" /opt/nexus/cli; \
     sed "s#${staging}/.nexus/cli#/opt/nexus/cli#g" \

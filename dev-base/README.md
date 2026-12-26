@@ -31,7 +31,11 @@ flow used for Node.js. The Nexus CLI (`nexus`) is installed by its official
 installer fetched over HTTPS from `https://nexus.fireworks.ai/install.sh`; the
 installer downloads the latest GitHub release tarball pinned to a commit SHA but
 publishes no independent checksum, so it follows the same HTTPS trust model as
-the npm-installed CLIs. GitHub CLI is
+the npm-installed CLIs. The Dockerfile resolves the latest release tag from the
+`releases/latest` redirect and its commit SHA with `git ls-remote`, then passes
+the SHA-pinned `codeload.github.com` tarball via `NEXUS_TARBALL_URL`, avoiding
+the rate-limited unauthenticated `api.github.com` endpoints that returned HTTP
+422 from shared GitHub Actions runner IPs. GitHub CLI is
 installed from GitHub's official Debian repository; its archive keyring is
 verified with a tracked SHA256 checksum before `apt` uses it. The Cloudflare
 repository key is verified the same way.
