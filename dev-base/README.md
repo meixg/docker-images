@@ -14,7 +14,7 @@ Ubuntu 24.04 LTS-based development environment container with SSH access.
 - **Codex**: Pre-installed CLI
 - **OpenCode**: Pre-installed CLI
 - **Pi**: Pre-installed CLI
-- **Cloudflare CLI** (`cf`): Pre-installed CLI for the Cloudflare API and Workers projects. The npm package installs two equivalent commands: `cf` and `cloudflare`. It requires Node.js 22.18+, which the image's latest-Node install satisfies.
+- **Cloudflare CLI** (`cf`): Pre-installed CLI for the Cloudflare API and Workers projects. The npm package installs two equivalent commands: `cf` and `cloudflare`. It requires Node.js 22.18+, which the image's latest-Node install satisfies. It is installed under `/opt/cf` with an npm `overrides` entry forcing its transitive `ws` dependency to the patched 8.23.4 release (upstream `miniflare` pins 8.23.1), and both binaries are linked into `/usr/local/bin`.
 - **Nexus CLI** (`nexus`): Pre-installed Fireworks AI CLI for routing coding harnesses (Claude Code, Codex, OpenCode, Pi, and others) through Fireworks models. Installed to the system path `/opt/nexus/cli` with a launcher at `/usr/local/bin/nexus`, so it survives the bind-mounted `/home/work`. Per-user config and keys live in `~/.nexus` and persist with the home directory.
 - **Agently Mail CLI** (`agently-cli`) and **`agently-mail` skill**: Pre-installed QQ Mail agent mail CLI (`@tencent-qqmail/agently-cli`) and the matching agent skill from `https://agent.qq.com`. The skill is stored under `/opt/agent-skills/agently-mail` and linked into `~/.agents/skills/agently-mail` at build time and container startup, so it remains available when `/home/work` is bind-mounted without overwriting a user-installed copy. Run `agently-cli auth login` to authorize an account.
 

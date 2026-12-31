@@ -243,3 +243,210 @@ vulnerabilities:
       npm 12.2.3 vendors node-tar 7.5.22; the fix is only in node-tar
       8.0.0. UnpackSync never completes sync-stream extraction after any
       failing entry (PEND/UNPEND imbalance).
+
+  # agently-cli 1.0.19 is the latest npm release and only publishes a prebuilt
+  # Go binary (source is not public). That binary embeds Go 1.26.2 and
+  # golang.org/x/net v0.55.0, which Trivy flags with upstream-fixed HIGH CVEs.
+  # The fixes require Tencent to rebuild and republish the platform package.
+  # These waivers are time-boxed risk acceptance for that third-party binary;
+  # remove each entry as soon as a rebuilt release is published.
+  - id: CVE-2026-39821
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-46600
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-78661
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-78669
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-97044
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-111943
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-27145
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-33811
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-33814
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-33818
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-39820
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-39822
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-39836
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-42499
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-42504
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-56853
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-56858
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-56859
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-56860
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-56862
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-78667
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-97031
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-97048
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-97049
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
+  - id: CVE-2026-97053
+    paths:
+      - "usr/local/lib/node_modules/@tencent-qqmail/agently-cli/**/bin/agently-cli"
+    expired_at: "2027-02-01T00:00:00Z"
+    statement: >-
+      agently-cli 1.0.19 (latest npm release) ships a prebuilt Go binary
+      built with Go 1.26.2 and golang.org/x/net v0.55.0; upstream has not
+      published a rebuilt package containing the fixes.
