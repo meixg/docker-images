@@ -115,7 +115,30 @@ RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai cf && \
     cf --version && \
     npm cache clean --force
 
-# 8. 安装 Nexus CLI（Fireworks AI，https://nexus.fireworks.ai）
+# 8. 安装 QQ 邮箱 Agently CLI 和 agently-mail skill
+#    `agently-cli` 从 npm 安装，全局命令位于 /usr/local/bin。
+#    skill 通过官方 `npx skills add` 安装。部署时 /home/work 常被 bind mount
+#    覆盖，所以先把 skill 副本放到系统目录 /opt/agent-skills，再在镜像内链接到
+#    /home/work/.agents/skills；entrypoint 启动时会把系统 skill 补链到挂载后的
+#    home，且不覆盖用户已有的同名 skill。skill 内容经 HTTPS 从
+#    https://agent.qq.com 的 well-known 端点获取，遵循与 npm 全局包相同的
+#    HTTPS 信任模型；CI 使用 --pull --no-cache，每次构建重新获取最新版本。
+RUN set -eux; \
+    npm install -g @tencent-qqmail/agently-cli; \
+    agently-cli --version; \
+    staging="$(mktemp -d)"; \
+    HOME="${staging}" npm_config_cache="${staging}/npm-cache" \
+        npx --yes skills add https://agent.qq.com --skill agently-mail -g -y; \
+    test -f "${staging}/.agents/skills/agently-mail/SKILL.md"; \
+    install -d -m 0755 /opt/agent-skills; \
+    cp -a "${staging}/.agents/skills/agently-mail" /opt/agent-skills/agently-mail; \
+    rm -rf "${staging}"; \
+    install -d -o work -g work -m 0755 /home/work/.agents /home/work/.agents/skills; \
+    ln -s /opt/agent-skills/agently-mail /home/work/.agents/skills/agently-mail; \
+    chown -h work:work /home/work/.agents/skills/agently-mail; \
+    npm cache clean --force
+
+# 9. 安装 Nexus CLI（Fireworks AI，https://nexus.fireworks.ai）
 #    官方安装器把 CLI 放到 $HOME/.nexus/cli、launcher 放到 $HOME/.local/bin，
 #    并在 shell 配置里追加 PATH。本镜像部署时 /home/work 常被 bind mount 覆盖，
 #    所以改用 staging HOME 安装后把 CLI 移到系统目录 /opt/nexus/cli，并在
@@ -156,14 +179,14 @@ RUN set -eux; \
     rm -rf "${staging}"; \
     HOME=/root nexus --version
 
-# 9. 配置 SSH 安全加固
+# 10. 配置 SSH 安全加固
 COPY sshd_config.d/10-hardening.conf /etc/ssh/sshd_config.d/
 RUN mkdir -p /home/work/.ssh && \
     chown -R work:work /home/work/.ssh && \
     chmod 700 /home/work/.ssh && \
     chmod 644 /etc/ssh/sshd_config.d/10-hardening.conf
 
-# 10. 复制启动脚本
+# 11. 复制启动脚本
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 

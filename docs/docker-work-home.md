@@ -17,6 +17,7 @@
 ```text
 /home/work/
 ├── .ssh/
+├── .agents/skills/
 ├── .config/gh/
 ├── .codex/
 ├── .local/
@@ -64,7 +65,7 @@ volumes:
 ## 镜像职责
 
 - `dev-base` 创建 `work` 用户、安装 `/opt/oh-my-zsh`，并提供 `/etc/skel/.zshrc`。
-- `dev-base` 和 `dev-paseo` 启动时只补充缺失的 `.zshrc` 和 `.ssh`，不覆盖已有用户配置。
+- `dev-base` 和 `dev-paseo` 启动时只补充缺失的 `.zshrc`、`.ssh` 和 `/opt/agent-skills` 系统 skill 链接，不覆盖已有用户配置。
 - `dev-base` 以 root 启动 sshd，只允许 `work` 使用公钥登录。
 - `dev-paseo` 以 `work` 启动 daemon，不启动 SSH。
 - `dev-paseo` 将 `/home/work` 声明为 volume，并通过 Compose 绑定宿主持久目录。

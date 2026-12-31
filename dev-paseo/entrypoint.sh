@@ -32,6 +32,19 @@ ensure_dir() {
   mkdir -p "$dir"
 }
 
+seed_agent_skills() {
+  local src dst name
+  ensure_dir "${HOME}/.agents/skills"
+  for src in /opt/agent-skills/*; do
+    [ -d "$src" ] || continue
+    name="$(basename "$src")"
+    dst="${HOME}/.agents/skills/${name}"
+    if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+      ln -s "$src" "$dst"
+    fi
+  done
+}
+
 DSH_CREDENTIALS_TEMPLATE=/usr/local/share/dev-paseo/dsh-credentials.yaml
 DSH_PROVIDER_JSON='{"extends":"acp","label":"DeepSeek Harness","description":"DeepSeek Harness (dsh) coding agent over ACP stdio.","command":["dsh","--profile","acp"],"env":{},"enabled":true}'
 
@@ -143,6 +156,7 @@ ensure_dir "$XDG_CONFIG_HOME"
 ensure_dir "$XDG_DATA_HOME"
 ensure_dir "$XDG_STATE_HOME"
 ensure_dir "$XDG_CACHE_HOME"
+seed_agent_skills
 
 seed_dsh_credentials
 prewarm_dsh_acp_profile

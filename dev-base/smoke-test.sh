@@ -70,7 +70,9 @@ docker exec "${container_name}" su - work -c '
     pi --version >/dev/null &&
     opencode --version >/dev/null &&
     cf --version >/dev/null &&
-    nexus --version >/dev/null
+    nexus --version >/dev/null &&
+    agently-cli --version >/dev/null &&
+    test -r /home/work/.agents/skills/agently-mail/SKILL.md
   "
 '
 

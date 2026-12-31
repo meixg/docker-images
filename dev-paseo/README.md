@@ -17,6 +17,7 @@ All features from [dev-base](../dev-base/) are inherited:
 - **OpenCode**: Pre-installed CLI
 - **Pi**: Pre-installed CLI
 - **Nexus CLI**: Pre-installed Fireworks AI CLI (`nexus`)
+- **Agently Mail CLI and skill**: Pre-installed QQ Mail agent mail CLI (`agently-cli`) with the `agently-mail` skill
 - **DeepSeek Harness**: Pre-installed `dsh` CLI (`@deepseek-ai/dsh`)
 
 Additional features in this image:
