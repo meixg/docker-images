@@ -69,6 +69,7 @@ docker exec "${container_name}" su - work -c '
     codex --version >/dev/null &&
     pi --version >/dev/null &&
     opencode --version >/dev/null &&
+    gwscli --version >/dev/null &&
     cf --version >/dev/null &&
     nexus --version >/dev/null &&
     agently-cli --version >/dev/null &&

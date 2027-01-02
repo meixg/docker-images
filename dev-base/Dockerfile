@@ -102,14 +102,14 @@ RUN set -eu; \
     node -v && \
     npm -v
 
-# 7. 安装 Codex、OpenCode、Pi 和 Cloudflare CLI（cf；包提供 `cf` 与 `cloudflare` 两个等价命令）
+# 7. 安装 Codex、OpenCode、Pi、Google Workspace CLI 和 Cloudflare CLI（cf；包提供 `cf` 与 `cloudflare` 两个等价命令）
 #    pnpm 下限为 12.27.0：首个捆绑 node-tar 8.x 的版本，修复 Trivy 门禁报出的 node-tar
 #    高危漏洞；`latest`（12.26.0）仍捆绑有漏洞的 7.5.24。下限之上仍跟随最新发布版本。
 #    cf 单独安装到 /opt/cf 并使用 npm overrides 把传递依赖 ws 固定到 8.23.4：
 #    cf 依赖的 miniflare 精确锁定 ws 8.23.1，而 Trivy 门禁要求修复后的 8.23.4。
 #    全局 npm 安装不支持命令行 overrides，因此建立最小 package.json 后按 prefix
 #    安装，再把 cf/cloudflare 两个命令链接到 /usr/local/bin。
-RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai && \
+RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai @googleworkspace/gwscli && \
     npm install -g --ignore-scripts @earendil-works/pi-coding-agent && \
     install -d -m 0755 /opt/cf && \
     printf '%s\n' '{"private":true,"dependencies":{"cf":"latest"},"overrides":{"ws":"8.23.4"}}' > /opt/cf/package.json && \
@@ -121,6 +121,7 @@ RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai && \
     codex --version && \
     pi --version && \
     opencode --version && \
+    gwscli --version && \
     cf --version && \
     cloudflare --version && \
     npm cache clean --force

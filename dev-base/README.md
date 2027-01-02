@@ -14,20 +14,21 @@ Ubuntu 24.04 LTS-based development environment container with SSH access.
 - **Codex**: Pre-installed CLI
 - **OpenCode**: Pre-installed CLI
 - **Pi**: Pre-installed CLI
+- **Google Workspace CLI** (`gwscli`): Pre-installed CLI (`@googleworkspace/gwscli`) for working with Google Workspace APIs from the terminal.
 - **Cloudflare CLI** (`cf`): Pre-installed CLI for the Cloudflare API and Workers projects. The npm package installs two equivalent commands: `cf` and `cloudflare`. It requires Node.js 22.18+, which the image's latest-Node install satisfies. It is installed under `/opt/cf` with an npm `overrides` entry forcing its transitive `ws` dependency to the patched 8.23.4 release (upstream `miniflare` pins 8.23.1), and both binaries are linked into `/usr/local/bin`.
 - **Nexus CLI** (`nexus`): Pre-installed Fireworks AI CLI for routing coding harnesses (Claude Code, Codex, OpenCode, Pi, and others) through Fireworks models. Installed to the system path `/opt/nexus/cli` with a launcher at `/usr/local/bin/nexus`, so it survives the bind-mounted `/home/work`. Per-user config and keys live in `~/.nexus` and persist with the home directory.
 - **Agently Mail CLI** (`agently-cli`) and **`agently-mail` skill**: Pre-installed QQ Mail agent mail CLI (`@tencent-qqmail/agently-cli`) and the matching agent skill from `https://agent.qq.com`. The skill is stored under `/opt/agent-skills/agently-mail` and linked into `~/.agents/skills/agently-mail` at build time and container startup, so it remains available when `/home/work` is bind-mounted without overwriting a user-installed copy. Run `agently-cli auth login` to authorize an account.
 
 Node.js, `pnpm`, GitHub CLI (`gh`), `cloudflared`, Codex, OpenCode, Pi, the
-Cloudflare CLI (`cf`), the Nexus CLI (`nexus`), and the Agently Mail CLI
-(`agently-cli`) are preinstalled during the image build so they are immediately
+Google Workspace CLI (`gwscli`), the Cloudflare CLI (`cf`), the Nexus CLI
+(`nexus`), and the Agently Mail CLI (`agently-cli`) are preinstalled during the image build so they are immediately
 available in SSH sessions.
 `cloudflared` is installed from Cloudflare's official APT repository without a
 version pin, so each image build uses the repository's latest release. CI uses
 `--pull --no-cache` to ensure all installation layers are refreshed on every
 workflow run. The Dockerfile
 authenticates the latest Node.js release manifest with tracked release keys
-before verifying the downloaded archive checksum. `pnpm`, Codex, OpenCode, Pi, and the Cloudflare CLI (`cf`) are installed from npm over HTTPS and
+before verifying the downloaded archive checksum. `pnpm`, Codex, OpenCode, Pi, the Google Workspace CLI (`gwscli`), and the Cloudflare CLI (`cf`) are installed from npm over HTTPS and
 follow npm's standard registry trust model rather than the extra signed-manifest
 flow used for Node.js. `agently-cli` is installed from npm over HTTPS, and the
 `agently-mail` skill is downloaded during the build by the `skills` CLI from the
@@ -264,7 +265,8 @@ Then set a password for the `work` user.
 ## Dependency Update Policy
 
 The Ubuntu 24.04 base image, APT packages, Node.js, `cloudflared`, pnpm, Codex,
-OpenCode, Pi, the Cloudflare CLI (`cf`), the Nexus CLI (`nexus`), the Agently
+OpenCode, Pi, the Google Workspace CLI (`gwscli`), the Cloudflare CLI (`cf`),
+the Nexus CLI (`nexus`), the Agently
 Mail CLI (`agently-cli`), the `agently-mail` skill, and the Paseo packages are intentionally installed
 without fixed version numbers. Every CI image build uses `--pull --no-cache`, so it picks up
 the latest available releases. The build also upgrades the base image's
@@ -322,7 +324,7 @@ ssh -p 2222 work@<desktop-magicdns-hostname>
 
 - CI builds a local `dev-base` smoke-test image before publishing and runs `sshd -t`.
 - The smoke test starts the container, verifies the hardened SSH configuration, checks that `sshd` stays alive, and confirms public-key login works while root and password logins fail.
-- CI also verifies the preinstalled `node`, `pnpm`, `zsh`, `tmux`, `gh`, `cloudflared`, `codex`, `pi`, `opencode`, `cf`, `nexus`, and `agently-cli` commands, plus the `agently-mail` skill.
+- CI also verifies the preinstalled `node`, `pnpm`, `zsh`, `tmux`, `gh`, `cloudflared`, `codex`, `pi`, `opencode`, `gwscli`, `cf`, `nexus`, and `agently-cli` commands, plus the `agently-mail` skill.
 - Trivy scans the image for `HIGH` and `CRITICAL` OS and application vulnerabilities before publish; any non-waived finding fails the workflow.
 - Temporary Trivy waivers must be recorded in `.trivyignore.yaml` with the vulnerability ID and a justification.
 - Published images include an SBOM attestation and GitHub build provenance attestation in GHCR.
