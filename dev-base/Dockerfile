@@ -121,7 +121,7 @@ RUN npm install -g npm@latest 'pnpm@>=12.27.0' @openai/codex opencode-ai @google
     codex --version && \
     pi --version && \
     opencode --version && \
-    gwscli --version && \
+    gwscli version && \
     cf --version && \
     cloudflare --version && \
     npm cache clean --force
